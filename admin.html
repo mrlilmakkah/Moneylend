@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONEYLEND — Admin</title><link rel="stylesheet" href="styles.css">
+<style>
+  .admin-wrap{max-width:1000px;margin:40px auto;padding:0 20px}
+  table{width:100%;border-collapse:collapse;margin-top:20px}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
+  .status{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;text-transform:capitalize}
+  .status.pending{background:#fff3cd;color:#8a6d1a}
+  .status.approved{background:#d4edda;color:#1e7e34}
+  .status.rejected{background:#f8d7da;color:#a71d2a}
+  .row-actions button{margin-right:6px;padding:6px 10px;font-size:12px}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark">M</span><span>MONEYLEND ADMIN</span></div></header>
+<div class="admin-wrap">
+  <div id="gate">
+    <h2>Admin Login</h2>
+    <form class="form" id="adminLoginForm" style="max-width:360px">
+      <div><label>Email</label><input type="email" name="email" required></div>
+      <div><label>Password</label><input type="password" name="password" required></div>
+      <button class="btn" type="submit">Login</button>
+      <p id="adminError" class="fine" style="color:#c0392b"></p>
+    </form>
+  </div>
+
+  <div id="dashboard" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Loan Applications</h2>
+      <button class="btn outline" onclick="adminLogout()">Logout</button>
+    </div>
+    <table>
+      <thead><tr><th>Applicant</th><th>Type</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Document</th><th>Action</th></tr></thead>
+      <tbody id="appRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body></html>
